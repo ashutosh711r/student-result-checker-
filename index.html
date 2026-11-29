@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Result Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #101827;
+            color: white;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 350px;
+            margin: auto;
+        }
+
+        input, button {
+            padding: 12px;
+            width: 90%;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #result {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🎓 Result Checker</h2>
+    <p>Check your examination result</p>
+
+    <input type="number" id="marks"
+    placeholder="Enter your marks (0-100)">
+
+    <button onclick="checkResult()">
+        Check Result
+    </button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkResult() {
+
+    let marks = document.getElementById("marks").value;
+    let result = document.getElementById("result");
+
+    if (marks.trim() === "") {
+        result.innerHTML = "Please enter your marks";
+    }
+    else {
+        marks = Number(marks);
+
+        if (!Number.isInteger(marks) || marks < 0 || marks > 100) {
+            result.innerHTML = "Invalid marks!";
+        }
+        else if (marks >= 90) {
+            result.innerHTML = "Congratulations! TOP 10";
+        }
+        else if (marks >= 70) {
+            result.innerHTML = "Well done! Keep working hard";
+        }
+        else if (marks >= 33) {
+            result.innerHTML = "Pass";
+        }
+        else {
+            result.innerHTML = "Fail";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
